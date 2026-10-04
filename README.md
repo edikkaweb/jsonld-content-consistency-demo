@@ -6,7 +6,7 @@ Démonstration Edikka et contrôleur local de gabarits HTML. Deux architectures 
 
 ## Essayer
 
-Application destinée à GitHub Pages : `https://edikkaweb.github.io/jsonld-content-consistency-demo/`. L’état de publication est indiqué dans la livraison, pas déduit de ce lien prévu.
+[Ouvrir la démonstration publique](https://edikkaweb.github.io/jsonld-content-consistency-demo/) · [Code source](https://github.com/edikkaweb/jsonld-content-consistency-demo)
 
 ```sh
 npm ci

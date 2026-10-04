@@ -56,6 +56,7 @@ for (const [name, file] of [
   licenses +=
     `\n=== ${name} ===\n` +
     (await readFile(`node_modules/${name}/${file}`, "utf8"));
+licenses = licenses.replace(/\r\n/g, "\n").trimEnd() + "\n";
 await writeFile("THIRD_PARTY_LICENSES.txt", licenses);
 await writeFile("dist/THIRD_PARTY_LICENSES.txt", licenses);
 await cp("public", "dist", { recursive: true });
