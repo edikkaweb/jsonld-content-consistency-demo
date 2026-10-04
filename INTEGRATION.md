@@ -1,6 +1,11 @@
-# Textes d’intégration préparés — non appliqués à Edikka
+# Intégration Edikka — publiée le 4 octobre 2026
 
-Proposition FR pour la V1 française. La traduction et la publication sur les parcours FR/EN du site constituent un lot ultérieur explicitement autorisé.
+La démonstration est intégrée aux parcours français et anglais d’Edikka, après autorisation distincte de publication. L’application et sa documentation restent en français ; cette langue est annoncée sur les entrées anglaises.
+
+- [Bibliothèque FR](https://www.edikka.com/bibliotheque#github-lab) et [bibliothèque EN](https://www.edikka.com/en/library#github-lab).
+- [Insight FR](https://www.edikka.com/insights/seo/donnees-structurees-seo-geo#jsonld-concordance-demo) et [Insight EN](https://www.edikka.com/en/insights/seo/structured-data-seo-geo#jsonld-concordance-demo).
+
+Les textes ci-dessous gardent la proposition éditoriale initiale. La version publiée utilise les composants existants du laboratoire et place l’encart en entrée du contenu de l’Insight.
 
 ## Insight Données structurées SEO/GEO
 
@@ -12,7 +17,7 @@ Une révision peut atteindre la page sans atteindre son balisage. Dans cette dé
 
 Le contrôleur permet ensuite de déclarer les sélecteurs de votre gabarit, d’examiner plusieurs fichiers HTML localement et d’exporter les preuves. Il établit une concordance selon ce profil ; il ne certifie ni l’exactitude du contenu, ni l’éligibilité Google, ni un effet SEO/GEO.
 
-Liens proposés, à vérifier au moment de l’intégration :
+Destinations publiées :
 
 - **Démonstration et contrôle local** : `https://edikkaweb.github.io/jsonld-content-consistency-demo/`.
 - **Code et commande locale** : `https://github.com/edikkaweb/jsonld-content-consistency-demo`.
@@ -28,4 +33,4 @@ Huit scénarios fictifs, un profil de gabarit réutilisable et un contrôle par 
 
 Boutons discrets : « Essayer la démonstration » / « Code et CLI » / « Lire le protocole ». Si les liens externes s’ouvrent dans un autre onglet, annoncer « nouvel onglet » dans le libellé accessible et utiliser `rel="noopener"`.
 
-Aucun compteur d’instrument, édition d’archive, DOI, référencement au sitemap ou affirmation de publication Edikka n’est modifié par ce document.
+Cette intégration ajoute une huitième expérience au laboratoire. Elle ne crée pas un nouvel instrument versionné : compteurs d’instruments, éditions d’archives et DOI sont conservés. Les nouvelles entrées réutilisent les URL existantes d’Edikka.

@@ -75,7 +75,7 @@ Une entrée HTML invalide au sein d’un lot devient un constat `invalide` dans 
 - [Méthode](METHOD.md) : périmètre, normalisations et limites.
 - [Profils](PROFILES.md) : configuration illustrée et schéma.
 - [Tests](TESTING.md) : commandes, résultats observés et limites d’accessibilité.
-- [Sources datées](SOURCES.md), [changements](CHANGELOG.md), [texte d’intégration préparé](INTEGRATION.md).
+- [Sources datées](SOURCES.md), [changements](CHANGELOG.md), [intégration Edikka FR/EN](INTEGRATION.md).
 - `src/engine/` : parsing HTML/JSON, résolution, sélection, dates, comparaison et rapports.
 - `src/demo.ts` : enregistrements éditoriaux et générateurs distincts HTML / JSON-LD, S0–S7.
 - `fixtures/oracle.json` : attentes écrites indépendamment du moteur ; `src/generate.ts` produit les fixtures.
