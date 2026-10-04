@@ -1,0 +1,17 @@
+{
+ "version":"1.0.0", "kind":"independent-manual-oracle", "pages":200,
+ "mutations":[
+  {"id":"article-004","category":"date","property":"dateModified","value":"2026-09-19","expectedRules":["modified"]},
+  {"id":"article-017","category":"date","property":"dateModified","value":"2026-09-20","expectedRules":["modified"]},
+  {"id":"article-061","category":"date","property":"dateModified","value":"2026-09-21","expectedRules":["modified"]},
+  {"id":"article-149","category":"date","property":"dateModified","value":"2026-09-22","expectedRules":["modified"]},
+  {"id":"article-023","category":"author","property":"name","value":"Hugo Delmas","expectedRules":["authors.names","authors.urls"]},
+  {"id":"article-082","category":"author","property":"name","value":"Louise Perrin","expectedRules":["authors.names","authors.urls"]},
+  {"id":"article-176","category":"author","property":"name","value":"Marc Vignal","expectedRules":["authors.names","authors.urls"]},
+  {"id":"article-039","category":"faq","property":"answer","value":"Le support n’est pas disponible le samedi.","expectedRules":["faq"]},
+  {"id":"article-104","category":"faq","property":"answer","value":"Le support n’est pas disponible le samedi.","expectedRules":["faq"]},
+  {"id":"article-188","category":"faq","property":"answer","value":"Le support n’est pas disponible le samedi.","expectedRules":["faq"]},
+  {"id":"article-057","category":"breadcrumb","property":"name","value":"Services","expectedRules":["breadcrumb"]},
+  {"id":"article-131","category":"breadcrumb","property":"name","value":"Ressources","expectedRules":["breadcrumb"]}
+ ],"concordantControls":188,"notes":"Une seule valeur JSON-LD mutée par page. Les URL des auteurs sont comparées par nom : une différence de nom perturbe aussi cet appariement. Aucun appel au moteur pour définir ces attentes."
+}

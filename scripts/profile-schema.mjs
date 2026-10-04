@@ -1,0 +1,128 @@
+const str = { type: "string", minLength: 1, maxLength: 400 };
+const selection = {
+  type: "object",
+  additionalProperties: false,
+  required: ["types", "by"],
+  properties: {
+    types: {
+      type: "array",
+      minItems: 1,
+      maxItems: 5,
+      uniqueItems: true,
+      items: {
+        enum: [
+          "Article",
+          "BlogPosting",
+          "NewsArticle",
+          "FAQPage",
+          "BreadcrumbList",
+        ],
+      },
+    },
+    by: { enum: ["page_url", "id", "unique"] },
+    id: str,
+  },
+  allOf: [
+    { if: { properties: { by: { const: "id" } } }, then: { required: ["id"] } },
+  ],
+};
+export default {
+  $schema: "http://json-schema.org/draft-07/schema#",
+  title: "Edikka template profile 1.0",
+  type: "object",
+  additionalProperties: false,
+  required: ["schemaVersion", "id", "version", "language", "marker", "rules"],
+  properties: {
+    schemaVersion: { const: "1.0" },
+    id: str,
+    version: str,
+    language: str,
+    timezone: str,
+    referenceDate: str,
+    marker: str,
+    pageUrl: {
+      type: "object",
+      additionalProperties: false,
+      required: ["selector", "attribute"],
+      properties: { selector: str, attribute: str },
+    },
+    rules: {
+      type: "array",
+      minItems: 1,
+      maxItems: 30,
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: [
+          "id",
+          "label",
+          "reader",
+          "expected",
+          "scope",
+          "selector",
+          "source",
+          "cardinality",
+          "entity",
+          "property",
+          "absence",
+          "ambiguity",
+          "policy",
+        ],
+        properties: {
+          id: { type: "string", pattern: "^[a-z][a-z0-9._-]{0,79}$" },
+          label: str,
+          reader: { enum: ["date", "authors", "breadcrumb", "faq"] },
+          expected: { type: "boolean" },
+          scope: str,
+          selector: str,
+          source: { enum: ["text", "attribute"] },
+          attribute: str,
+          cardinality: { enum: ["one", "set", "sequence"] },
+          entity: selection,
+          property: str,
+          absence: { enum: ["undetermined", "not_applicable"] },
+          absenceReason: str,
+          ambiguity: { const: "undetermined" },
+          policy: {
+            type: "object",
+            additionalProperties: false,
+            required: ["text", "urls"],
+            properties: {
+              text: { const: "space-presentation" },
+              urls: { const: "conservative" },
+              dateFormat: { enum: ["iso", "fr"] },
+              order: { enum: ["set", "sequence"] },
+              lastUnlinked: { enum: ["both_absent", "page_url"] },
+              faqKey: { enum: ["question", "identifier"] },
+              links: { type: "boolean" },
+            },
+          },
+          fields: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              name: str,
+              url: str,
+              question: str,
+              answer: str,
+              keyAttribute: str,
+            },
+          },
+        },
+        allOf: [
+          {
+            if: { properties: { source: { const: "attribute" } } },
+            then: { required: ["attribute"] },
+          },
+          {
+            if: { properties: { absence: { const: "not_applicable" } } },
+            then: {
+              required: ["absenceReason"],
+              properties: { expected: { const: false } },
+            },
+          },
+        ],
+      },
+    },
+  },
+};

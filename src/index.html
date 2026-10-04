@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href="https://edikkaweb.github.io/jsonld-content-consistency-demo/" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Page & JSON-LD — revue de concordance · Edikka</title>
+    <meta
+      name="description"
+      content="Comparez deux architectures éditoriales, puis contrôlez localement la concordance des dates, auteurs, FAQ et fils d’Ariane de vos pages HTML et JSON-LD."
+    />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/style.css" />
+    <script src="./assets/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="masthead wrap">
+      <a
+        class="brand"
+        href="https://www.edikka.com/"
+        aria-label="Edikka — site de l’agence"
+        >edikka<span aria-hidden="true">®</span></a
+      ><span class="lab-label">Laboratoire ouvert / 08</span>
+      <nav aria-label="Navigation principale">
+        <a href="#comprendre">Comprendre</a><a href="#gabarits">Mes gabarits</a
+        ><a href="#methode">Méthode et preuves</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="title">
+        <p class="eyebrow">Page & JSON-LD · Revue de concordance</p>
+        <h1 id="title">
+          Votre page a changé.<br /><span>Votre JSON-LD aussi ?</span>
+        </h1>
+        <p class="lead">
+          Comparez deux gabarits, puis contrôlez les dates, auteurs et contenus
+          de vos propres pages.
+        </p>
+        <div class="hero-bottom">
+          <p>
+            Une page, deux descriptions.<br /><strong
+              >Rendez leurs différences vérifiables.</strong
+            >
+          </p>
+          <a class="button primary" href="#gabarits"
+            >Contrôler mon gabarit <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section
+        id="comprendre"
+        class="experiment wrap"
+        aria-labelledby="compare-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / Comprendre</p>
+            <h2 id="compare-title">Un changement. Deux circuits.</h2>
+          </div>
+          <span class="tag">Données fictives · aucune mesure SEO</span>
+        </div>
+        <p class="section-intro">
+          Le texte de l’article a été corrigé. La date du JSON-LD a-t-elle suivi
+          ? Les deux sorties ci-dessous sont générées puis analysées par le même
+          moteur que vos fichiers.
+        </p>
+        <noscript
+          ><p class="notice">
+            JavaScript est nécessaire pour changer de scénario et contrôler des
+            fichiers. Le résultat de référence, la méthode et les
+            téléchargements restent disponibles ci-dessous.
+          </p></noscript
+        >
+        <div class="interactive" hidden>
+          <div class="scenario-toolbar">
+            <label for="scenario"
+              >Modification à observer<select id="scenario"></select></label
+            ><button id="apply-scenario" class="button primary" type="button">
+              Rejouer la révision éditoriale</button
+            ><button id="before" class="text-button" type="button">
+              Voir l’état initial
+            </button>
+          </div>
+          <div class="scenario-story">
+            <span id="scenario-number" class="scenario-number">S1</span>
+            <div>
+              <h3 id="scenario-heading">Une vraie révision</h3>
+              <p id="scenario-explanation"></p>
+            </div>
+            <a
+              id="share-scenario"
+              class="small-link"
+              href="?scenario=S1#comprendre"
+              >Lien de ce scénario ↗</a
+            >
+          </div>
+          <div id="comparison" class="comparison" aria-busy="false"></div>
+          <p id="scenario-lesson" class="lesson"></p>
+          <details class="technical">
+            <summary>
+              Voir les sources, les sorties et le circuit des données
+            </summary>
+            <div class="flow-grid">
+              <div>
+                <h3>A · Saisies séparées</h3>
+                <p>
+                  Enregistrement HTML → gabarit HTML<br />Copie indépendante →
+                  gabarit JSON-LD
+                </p>
+              </div>
+              <div>
+                <h3>B · Source commune</h3>
+                <p>
+                  Enregistrement versionné → deux générateurs<br />Assemblage
+                  des sorties → document analysé
+                </p>
+              </div>
+            </div>
+            <label for="source-view"
+              >Pièce à examiner<select id="source-view">
+                <option value="htmlRecord">
+                  Enregistrement éditorial HTML
+                </option>
+                <option value="aRecord">Copie JSON-LD de A</option>
+                <option value="bRecord">Enregistrement JSON-LD de B</option>
+                <option value="htmlA">Document HTML complet de A</option>
+                <option value="htmlB">Document HTML complet de B</option>
+                <option value="editorialJournal">
+                  Journal éditorial de la fixture
+                </option>
+              </select></label
+            >
+            <pre
+              id="source-code"
+              tabindex="0"
+              aria-label="Code de la pièce sélectionnée"
+            ></pre>
+          </details>
+        </div>
+        <details class="reference" open>
+          <summary>Résultat de référence S1 · calculé pendant le build</summary>
+          <div class="reference-grid"><!--REFERENCE--></div>
+          <p>
+            <a href="./reference-report.json" download
+              >Rapport JSON de référence</a
+            >
+            ·
+            <a href="./fixtures/scenarios/S1-saisies-separees.html" download
+              >Fichier HTML A</a
+            >
+            ·
+            <a href="./fixtures/scenarios/S1-source-commune.html" download
+              >Fichier HTML B</a
+            >
+          </p>
+        </details>
+      </section>
+      <section id="gabarits" class="workspace" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / Mes gabarits</p>
+              <h2 id="work-title">
+                Déclarez une fois.<br />Contrôlez chaque sortie.
+              </h2>
+            </div>
+            <p class="privacy">
+              Traitement local dans votre navigateur.<br />Aucun envoi des
+              fichiers, aucun compte.
+            </p>
+          </div>
+          <p class="section-intro">
+            Commencez par une page témoin, ajustez ses sélecteurs, puis
+            appliquez le profil aux pages du même gabarit. L’exemple fourni est
+            déjà configuré.
+          </p>
+          <div class="interactive" hidden>
+            <div class="workspace-actions">
+              <button class="button" id="load-example" type="button">
+                Essayer sur une page fictive</button
+              ><button class="button" id="load-corpus" type="button">
+                Charger le corpus de 200 pages</button
+              ><button class="text-button" id="reset" type="button">
+                Tout réinitialiser
+              </button>
+            </div>
+            <div class="wizard-grid">
+              <section class="wizard-card" aria-labelledby="files-title">
+                <h3 id="files-title">
+                  <span class="step">1</span> Les pages à examiner
+                </h3>
+                <label class="file-label" for="files"
+                  >Importer un ou plusieurs fichiers HTML<input
+                    id="files"
+                    type="file"
+                    accept=".html,.htm"
+                    multiple
+                    aria-describedby="file-help"
+                /></label>
+                <p id="file-help" class="help">
+                  Le premier fichier sert de témoin. 500 fichiers maximum, 2 Mo
+                  par fichier et 30 Mo au total. Aucun script importé n’est
+                  exécuté.
+                </p>
+                <p id="file-summary">Aucun fichier sélectionné.</p>
+                <label for="input-mode"
+                  >Nature des fichiers<select id="input-mode">
+                    <option value="html_source">HTML source</option>
+                    <option value="dom_snapshot">
+                      Capture du DOM fournie manuellement
+                    </option>
+                  </select></label
+                ><label for="reference-url"
+                  >URL de référence (page témoin, facultative)<input
+                    id="reference-url"
+                    type="url"
+                    placeholder="https://exemple.fr/article"
+                /></label>
+                <p class="help">
+                  Pour le lot, le profil peut déclarer un sélecteur d’URL par
+                  page. L’URL de cette démonstration ne sert jamais de base.
+                </p>
+                <label for="captured-at"
+                  >Date de capture déclarée (facultative)<input
+                    id="captured-at"
+                    type="text"
+                    placeholder="2026-10-04T10:00:00+02:00" /></label
+                ><label for="provenance"
+                  >Provenance déclarée<input
+                    id="provenance"
+                    type="text"
+                    value="Fichier importé par l’utilisateur"
+                /></label>
+              </section>
+              <section class="wizard-card" aria-labelledby="profile-title">
+                <h3 id="profile-title">
+                  <span class="step">2</span> Le profil du gabarit
+                </h3>
+                <div class="input-pair">
+                  <label for="profile-id"
+                    >Identifiant<input
+                      id="profile-id"
+                      value="journal-demo" /></label
+                  ><label for="timezone"
+                    >Fuseau IANA<input id="timezone" value="Europe/Paris"
+                  /></label>
+                </div>
+                <label for="marker"
+                  >Marqueur du gabarit<input
+                    id="marker"
+                    value='article[data-template="journal-v1"]' /></label
+                ><label for="page-url-selector"
+                  >Sélecteur de l’URL de page (attribut href)<input
+                    id="page-url-selector"
+                    value='link[rel="canonical"]'
+                /></label>
+                <div class="input-pair">
+                  <label for="entity-by"
+                    >Sélection de l’article<select id="entity-by">
+                      <option value="page_url">Relation à l’URL de page</option>
+                      <option value="id">Identifiant @id précis</option>
+                      <option value="unique">
+                        Un seul candidat dans le fichier
+                      </option>
+                    </select></label
+                  ><label for="entity-id"
+                    >@id de l’article<input
+                      id="entity-id"
+                      placeholder="#article"
+                      disabled
+                  /></label>
+                </div>
+                <p class="help">
+                  Article, BlogPosting ou NewsArticle. Plusieurs candidats ne
+                  seront jamais départagés arbitrairement.
+                </p>
+                <details>
+                  <summary>Configurer les champs et sous-sélecteurs</summary>
+                  <div id="rule-fields"></div>
+                </details>
+                <p class="help">
+                  Sélecteurs : balise, #id, .classe, [attribut="valeur"],
+                  descendant et enfant &gt;. Pas de pseudo-classe ni JavaScript.
+                </p>
+                <div class="button-row">
+                  <button class="button" id="preview" type="button">
+                    Prévisualiser les extractions</button
+                  ><button
+                    class="text-button"
+                    id="download-profile"
+                    type="button"
+                  >
+                    Sauvegarder le profil ↓
+                  </button>
+                </div>
+                <label for="profile-file"
+                  >Réutiliser un profil JSON<input
+                    id="profile-file"
+                    type="file"
+                    accept=".json"
+                /></label>
+                <details>
+                  <summary>Profil JSON avancé</summary>
+                  <label for="profile-json"
+                    >Configuration complète<textarea
+                      id="profile-json"
+                      rows="14"
+                      spellcheck="false"
+                      aria-describedby="profile-error"
+                    ></textarea></label
+                  ><button class="button" id="apply-profile" type="button">
+                    Appliquer ce JSON
+                  </button>
+                </details>
+              </section>
+            </div>
+            <p id="profile-error" class="error" role="alert" hidden></p>
+            <section
+              id="preview-result"
+              class="preview-result"
+              hidden
+              aria-labelledby="preview-title"
+            >
+              <h3 id="preview-title">
+                Ce que le profil extrait de la page témoin
+              </h3>
+              <div id="preview-values"></div>
+              <p class="help">
+                Ces valeurs sont présentes dans le fichier ; leur visibilité à
+                l’écran n’est pas vérifiée.
+              </p>
+            </section>
+            <div class="runbar">
+              <div>
+                <h3><span class="step">3</span> Examiner le lot</h3>
+                <p>Le rapport conserve chaque preuve et chaque limite.</p>
+              </div>
+              <button
+                class="button primary"
+                id="analyze"
+                type="button"
+                disabled
+              >
+                Analyser les fichiers</button
+              ><button class="button" id="cancel" type="button" hidden>
+                Annuler l’analyse
+              </button>
+            </div>
+            <div id="progress-area" hidden>
+              <label for="progress">Progression de l’analyse</label
+              ><progress id="progress" max="100" value="0"></progress>
+            </div>
+            <p id="live" role="status" aria-live="polite" aria-atomic="true">
+              Prêt à importer des fichiers.
+            </p>
+            <section id="report" hidden aria-labelledby="report-title">
+              <div class="report-heading">
+                <h3 id="report-title">Rapport de concordance</h3>
+                <span id="report-state" class="tag"></span>
+              </div>
+              <p id="report-summary"></p>
+              <p class="help">
+                Les catégories de pages peuvent se recouper. Le nombre de
+                constats est distinct du nombre de pages.
+              </p>
+              <div class="report-tools">
+                <label for="filter"
+                  >Afficher<select id="filter">
+                    <option value="attention">
+                      Écarts et contrôles impossibles
+                    </option>
+                    <option value="all">Tous les constats</option>
+                    <option value="ecart">Écarts</option>
+                    <option value="non_determine">Non déterminés</option>
+                    <option value="concordant">Concordants</option>
+                  </select></label
+                ><label for="search-file"
+                  >Rechercher un fichier<input id="search-file" type="search"
+                /></label>
+                <div class="exports">
+                  <button class="button" id="export-json" type="button">
+                    Rapport JSON ↓</button
+                  ><button class="button" id="export-csv" type="button">
+                    Constats CSV ↓</button
+                  ><label for="delimiter"
+                    >Séparateur<select id="delimiter">
+                      <option value=",">Virgule</option>
+                      <option value=";">Point-virgule</option>
+                    </select></label
+                  >
+                </div>
+              </div>
+              <p id="visible-count" class="help"></p>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Table des constats"
+              >
+                <table>
+                  <caption>
+                    Constats du lot — priorité aux contrôles à examiner
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-sort="ascending">
+                        <button id="sort" type="button">
+                          Priorité / état ↕
+                        </button>
+                      </th>
+                      <th scope="col">Page et règle</th>
+                      <th scope="col">Constat</th>
+                      <th scope="col">Preuve</th>
+                    </tr>
+                  </thead>
+                  <tbody id="results"></tbody>
+                </table>
+              </div>
+              <button class="button" id="more-results" type="button" hidden>
+                Afficher 100 constats de plus
+              </button>
+              <section id="proof" hidden aria-labelledby="proof-title">
+                <div class="proof-heading">
+                  <h4 id="proof-title" tabindex="-1">Preuve du contrôle</h4>
+                  <button class="text-button" id="close-proof" type="button">
+                    Fermer la preuve
+                  </button>
+                </div>
+                <p id="proof-reason"></p>
+                <div class="proof-grid">
+                  <div>
+                    <h5>Page HTML</h5>
+                    <pre id="proof-html" tabindex="0"></pre>
+                  </div>
+                  <div>
+                    <h5>JSON-LD</h5>
+                    <pre id="proof-json" tabindex="0"></pre>
+                  </div>
+                </div>
+                <p id="proof-limit"></p>
+                <p id="proof-next"></p>
+              </section>
+            </section>
+          </div>
+          <noscript
+            ><p>
+              Pour essayer les contrôles sans interface interactive, utilisez la
+              <a href="./README.md">commande locale documentée</a>.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <section id="methode" class="wrap method" aria-labelledby="method-title">
+        <p class="eyebrow">03 / Méthode et preuves</p>
+        <h2 id="method-title">Une concordance.<br />Pas une certification.</h2>
+        <div class="method-grid">
+          <article>
+            <span class="method-number">01</span>
+            <h3>Le fichier se lit-il ?</h3>
+            <p>
+              Le lecteur détecte les erreurs JSON et les clés dupliquées. Les
+              scripts utilisables restent analysables ; une couverture partielle
+              reste signalée.
+            </p>
+          </article>
+          <article>
+            <span class="method-number">02</span>
+            <h3>Le profil sait-il le lire ?</h3>
+            <p>
+              Un sous-ensemble compact de Schema.org est pris en charge. Les
+              références se résolvent localement, sans visite ni contexte
+              distant.
+            </p>
+          </article>
+          <article>
+            <span class="method-number">03</span>
+            <h3>Les valeurs concordent-elles ?</h3>
+            <p>
+              Dates, auteurs, FAQ et fils d’Ariane sont comparés selon vos
+              sélecteurs et règles explicites. Aucune note SEO n’est calculée.
+            </p>
+          </article>
+          <article>
+            <span class="method-number">04</span>
+            <h3>L’information est-elle vraie ?</h3>
+            <p>
+              Une source commune peut contenir une erreur. Seul un journal
+              éditorial ou une autre preuve indépendante peut établir la réalité
+              d’une révision.
+            </p>
+          </article>
+        </div>
+        <div class="method-notes">
+          <details>
+            <summary>
+              HTML source et DOM rendu : deux observations différentes
+            </summary>
+            <p>
+              Les imports sont des données. Le moteur n’exécute ni JavaScript ni
+              CSS. Sans script JSON-LD dans le fichier source, sa présence après
+              exécution de JavaScript reste non vérifiée. Une capture DOM
+              importée manuellement conserve le mode et la provenance que vous
+              déclarez.
+            </p>
+            <p>
+              Une
+              <a
+                href="./fixtures/robustness/injected.html"
+                target="_blank"
+                rel="noopener"
+                >fixture locale d’injection JavaScript (nouvel onglet)</a
+              >
+              permet de reproduire cette différence. Elle n’est pas un auditeur
+              d’URL distantes.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Dates, auteurs, FAQ et URL : les limites à connaître
+            </summary>
+            <p>
+              Les dates au jour ne contrôlent pas l’heure. Un fuseau est
+              nécessaire pour les comparer à un horodatage. Les noms concordants
+              ne prouvent pas une identité. Les FAQ conservent nombres,
+              négations, ponctuation et liens selon le profil. Les URL gardent
+              leurs différences de protocole, chemin, paramètres et slash final.
+            </p>
+            <p>
+              Depuis le 7 mai 2026, les résultats enrichis FAQ ne sont plus
+              affichés dans Google Search ; leur documentation a été retirée le
+              15 juin. FAQPage reste un vocabulaire Schema.org. Ce contrôle ne
+              promet aucun affichage ni gain SEO/GEO.
+              <a href="https://developers.google.com/search/updates"
+                >Journal officiel Google</a
+              >, consulté le 4 octobre 2026.
+            </p>
+          </details>
+          <details>
+            <summary>Vie privée, capacité et réinitialisation</summary>
+            <p>
+              Les fichiers restent en mémoire dans l’onglet. Aucune persistance
+              dans localStorage ou IndexedDB. Les exports sont volontaires. Le
+              worker peut être arrêté ; la remise à zéro supprime les références
+              applicatives et révoque les URL temporaires, sans promesse
+              d’effacement forensique.
+            </p>
+            <p>
+              Limites : 500 fichiers, 2 Mo chacun, 30 Mo au total ; 40 niveaux
+              JSON, 30 000 nœuds et 100 000 caractères par valeur. La capacité
+              mesurée et les versions testées figurent dans la recette.
+            </p>
+          </details>
+        </div>
+        <div class="resources">
+          <h3>Reproduire, comprendre, adapter.</h3>
+          <div>
+            <a href="./METHOD.md">Protocole et limites ↗</a
+            ><a href="./PROFILES.md">Configurer un profil ↗</a
+            ><a href="./TESTING.md">Tests et observations ↗</a
+            ><a href="./profiles/journal-demo.json" download
+              >Profil de démonstration ↓</a
+            ><a href="./profiles/profile.schema.json" download
+              >Schéma JSON du profil ↓</a
+            ><a href="./fixtures/oracle.json" download
+              >Oracle indépendant du corpus ↓</a
+            ><a href="./SOURCES.md">Sources datées ↗</a
+            ><a
+              href="https://github.com/edikkaweb/jsonld-content-consistency-demo"
+              target="_blank"
+              rel="noopener"
+              >Code et commande locale · GitHub ↗</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="https://www.edikka.com/"
+        >edikka<span aria-hidden="true">®</span></a
+      >
+      <p>Des sorties observables. Des limites explicites.</p>
+      <div>
+        <a
+          href="https://www.edikka.com/insights/seo/donnees-structurees-seo-geo"
+          >Lire l’insight d’origine</a
+        ><a href="https://www.edikka.com/bibliotheque"
+          >Bibliothèque d’instruments</a
+        ><span>Application 1.0.0 · Méthode 1.0.0 · FR</span>
+      </div>
+    </footer>
+  </body>
+</html>
