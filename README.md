@@ -1,12 +1,38 @@
-# Page & JSON-LD — revue de concordance
+# HTML et JSON-LD · HTML and JSON-LD
 
-**Votre page a changé. Votre JSON-LD aussi ?**
+[**Essayer le labo Edikka en français**](https://www.edikka.com/bibliotheque/concordance-json-ld#experiment) · [**Try the Edikka lab in English**](https://www.edikka.com/en/library/json-ld-consistency#experiment)
 
-Démonstration Edikka et contrôleur local de gabarits HTML. Deux architectures produisent de vrais documents, relus par le même moteur que vos imports. Dates, auteurs, fils d’Ariane et FAQ sont comparés selon un profil explicite. Concordance ne signifie ni vérité éditoriale, ni conformité Schema.org intégrale, ni éligibilité Google.
+[Consulter les preuves en français](https://edikkaweb.github.io/jsonld-content-consistency-demo/#results) · [Explore the evidence in English](https://edikkaweb.github.io/jsonld-content-consistency-demo/index-en.html#results)
 
-## Essayer
+## Pourquoi 15 écarts sur 12 pages ?
 
-[Ouvrir la démonstration publique](https://edikkaweb.github.io/jsonld-content-consistency-demo/) · [Code source](https://github.com/edikkaweb/jsonld-content-consistency-demo)
+Nous avons modifié une seule valeur du JSON-LD dans chacune des 12 pages. Sur la [page 023](https://edikkaweb.github.io/jsonld-content-consistency-demo/#page-023), le lecteur voit **Élise Marceau** et le code indique **Hugo Delmas**. Le nom diffère et le rapprochement du nom avec l’URL échoue. L’URL est restée identique. Ce double constat se produit pour les trois changements d’auteur.
+
+Un repère adapté retrouve les 12 pages modifiées parmi 200. Un mauvais repère donne zéro écart car aucune page n’est vérifiable. Les 188 témoins suivent un seul gabarit français. La [série complémentaire de 40 exemples de dates](https://edikkaweb.github.io/jsonld-content-consistency-demo/#dates) porte sur le lecteur de dates 1.0.1+edikka.1, en dehors du corpus 1.0.0. Aucune de ces séries ne mesure la fiabilité du moteur sur le Web.
+
+## Why 15 mismatches on 12 pages?
+
+Each of the 12 edited pages contains one changed JSON-LD value. [Page 023](https://edikkaweb.github.io/jsonld-content-consistency-demo/index-en.html#page-023) says **Élise Marceau** in HTML and **Hugo Delmas** in JSON-LD. The name differs and matching it to the profile URL also fails, even though the URL is unchanged. This happens for all three author changes.
+
+The matching profile finds all 12 changed pages out of 200. The wrong marker yields zero mismatches because no page can be checked. All 188 controls share one French template. A [separate 40-example date series](https://edikkaweb.github.io/jsonld-content-consistency-demo/index-en.html#dates) exercises the date reader for user files (1.0.1+edikka.1). Neither series estimates performance on the wider web.
+
+## Reproduire les preuves · Reproduce the results
+
+Node.js 22.12+ · depuis la racine du dépôt / from the repository root
+
+```sh
+npm ci && npm run evidence
+```
+
+La commande vérifie l’empreinte des entrées avant et après génération, puis exécute deux fois la CLI en mode strict. Les codes **1** (écarts) et **3** (incomplets) sont attendus. Elle compare fichier par fichier les règles observées aux attentes de [fixtures/oracle.json](fixtures/oracle.json). Les rapports JSON et CSV sont sous `build/pages/results/`. Les horodatages des rapports peuvent varier. Pour consulter les pages en local, lancer `npm run preview:pages`.
+
+The command checks input hashes before and after generation, runs the CLI twice in strict mode and checks each file and rule against the expected changes. Exit codes **1** (mismatches) and **3** (incomplete checks) are expected. Open the JSON and CSV reports in `build/pages/results/` or run `npm run preview:pages`. Report timestamps can vary. The archived [1.0.0 release](https://doi.org/10.5281/zenodo.23203463) covers the original experiment. The additional tests are internal regression checks.
+
+The original French simulator is still available locally with `npm run preview` after building. Open [the local server](http://127.0.0.1:4185/jsonld-content-consistency-demo/). Its S5 example demonstrates a stale JSON-LD breadcrumb. The adapted exercise on Edikka reverses the mismatch, so the HTML needs fixing.
+
+## Démonstration historique en local
+
+La démo d’origine en français reste dans `dist/`. Son cas S5 montre le fil d’Ariane périmé dans le JSON-LD. La variante pédagogique sur Edikka inverse cet écart pour faire corriger la page. Deux architectures produisent des fichiers HTML que le moteur relit avec un profil explicite. L’accord ne garantit ni la vérité éditoriale, ni une conformité Schema.org complète, ni un résultat enrichi dans Google.
 
 ```sh
 npm ci
@@ -87,9 +113,9 @@ Une entrée HTML invalide au sein d’un lot devient un constat `invalide` dans 
 
 Aucun compte, backend, télémétrie, API d’IA ni stockage persistant des imports. Les ressources publiques de l’application et le worker sont chargés initialement ; les URL contenues dans un import ne sont jamais visitées. Les exports peuvent contenir les extraits de vos fichiers : choisissez leur destination de partage vous-même.
 
-La CI contrôle le projet puis déploie **seulement `dist/`** via GitHub Actions. Configurer auparavant **Settings → Pages → Source → GitHub Actions**. Les fixtures publiées sont entièrement fictives ; aucun import utilisateur n’entre dans le build. Aucun fichier du site Edikka n’est modifié par ce dépôt.
+La CI vérifie les deux séries et la démo historique. GitHub Actions publie uniquement les preuves bilingues et les fichiers associés de `build/pages/`. Configurer auparavant **Settings → Pages → Source → GitHub Actions**. Les fixtures publiées sont entièrement fictives ; aucun import utilisateur n’entre dans le build. Aucun fichier du site Edikka n’est modifié par ce dépôt.
 
-V1 en français. Code sous [MIT](LICENSE), attribution Edikka / Bertrand Morel.
+Démonstration historique en français, preuves en français et en anglais. Code sous [MIT](LICENSE), attribution Edikka / Bertrand Morel.
 
 La [version 1.0.0 est archivée sur Zenodo](https://doi.org/10.5281/zenodo.23203463). Ce DOI identifie l’archive. Aucune certification ni validation humaine indépendante n’est revendiquée.
 

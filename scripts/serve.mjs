@@ -1,18 +1,19 @@
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
-const root = path.resolve("dist");
+const root = path.resolve(process.argv.includes("--pages") ? "build/pages" : "dist");
 const prefix = "/jsonld-content-consistency-demo/";
 const port = Number(process.env.PORT || 4185);
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".csv": "text/csv; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".md": "text/plain; charset=utf-8",
 };
-http
+const server=http
   .createServer(async (req, res) => {
     try {
       const url = new URL(req.url, "http://localhost");
@@ -40,5 +41,5 @@ http
     }
   })
   .listen(port, "127.0.0.1", () =>
-    console.log(`http://127.0.0.1:${port}${prefix}`),
+    console.log(`http://127.0.0.1:${server.address().port}${prefix}`),
   );

@@ -1,0 +1,47 @@
+--- a/src/engine/engine.ts
++++ b/src/engine/engine.ts
+@@ -1,3 +1,4 @@
++import { displayedDate, inspectDate } from "./displayed";
+ import {
+   attr,
+   htmlTree,
+@@ -253,6 +254,8 @@
+               ? attr(nodes[0], rule.attribute)
+               : null,
+           };
++          const lang = inspectDate(nodes[0], text, rule.property);
++          if (text.includes("/") && lang) f.limit += " Langue HTML : " + lang.slice(0,35) + ".";
+           const selected =
+             rule.source === "attribute"
+               ? attr(nodes[0], rule.attribute!)
+@@ -263,13 +266,13 @@
+           }[] = [
+             {
+               origin: rule.source,
+-              value: dateValue(selected, rule.policy.dateFormat),
++              value: rule.source === "text" ? displayedDate(text, rule.policy.dateFormat, lang) : dateValue(selected, rule.policy.dateFormat),
+             },
+           ];
+           if (text && rule.source === "attribute")
+             htmlValues.push({
+               origin: "text",
+-              value: dateValue(text, rule.policy.dateFormat),
++              value: displayedDate(text, rule.policy.dateFormat, lang),
+             });
+           if (
+             datetime &&
+--- a/src/engine/types.ts
++++ b/src/engine/types.ts
+@@ -1,9 +1,9 @@
+ export const VERSION = {
+   app: "1.0.0",
+-  engine: "1.0.0",
+-  method: "1.0.0",
++  engine: "1.0.1+edikka.1",
++  method: "1.0.1+edikka.1",
+   report: "1.0.0",
+-  docs: "2026-10-04",
++  docs: "2026-12-17",
+ };
+ export const LIMITS = {
+   files: 500,

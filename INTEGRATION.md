@@ -1,4 +1,16 @@
-# Intégration Edikka — publiée le 4 octobre 2026
+# Edikka et GitHub · Edikka and GitHub
+
+| Langue / Language | Expérience / Experiment | Preuves / Evidence |
+| --- | --- | --- |
+| Français | [Comparer ma page](https://www.edikka.com/bibliotheque/concordance-json-ld#experiment) | [Reproduire](https://edikkaweb.github.io/jsonld-content-consistency-demo/#methode) |
+| English | [Compare my page](https://www.edikka.com/en/library/json-ld-consistency#experiment) | [Reproduce](https://edikkaweb.github.io/jsonld-content-consistency-demo/index-en.html#methode) |
+
+Les anciens liens `?scenario=S0#comprendre` à `?scenario=S7#comprendre` désignent les identifiants, indépendamment de l’ordre des huit cas. Les pages de preuves donnent les huit destinations en HTML. Avec JavaScript, l’entrée demandée est mise en évidence. Les ancres `#gabarits`, `#methode` et le rapport S1 sont conservés.
+
+The eight original case IDs remain stable regardless of teaching order. The evidence pages list all eight links without JavaScript and highlight the selected case when scripts are available. The original form, method anchors and S1 report remain reachable. See the [README](README.md) for reproduction instructions and differences between the historical and teaching variants.
+
+## Archive de la première intégration · 4 octobre 2026
+
 
 La démonstration est intégrée aux parcours français et anglais d’Edikka, après autorisation distincte de publication. L’application et sa documentation restent en français ; cette langue est annoncée sur les entrées anglaises.
 
