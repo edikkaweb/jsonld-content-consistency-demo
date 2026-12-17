@@ -89,4 +89,8 @@ Aucun compte, backend, télémétrie, API d’IA ni stockage persistant des impo
 
 La CI contrôle le projet puis déploie **seulement `dist/`** via GitHub Actions. Configurer auparavant **Settings → Pages → Source → GitHub Actions**. Les fixtures publiées sont entièrement fictives ; aucun import utilisateur n’entre dans le build. Aucun fichier du site Edikka n’est modifié par ce dépôt.
 
-V1 en français. Code sous [MIT](LICENSE), attribution Edikka / Bertrand Morel. Aucun DOI, certification ou validation humaine indépendante revendiqué.
+V1 en français. Code sous [MIT](LICENSE), attribution Edikka / Bertrand Morel.
+
+La [version 1.0.0 est archivée sur Zenodo](https://doi.org/10.5281/zenodo.23203463). Ce DOI identifie l’archive. Aucune certification ni validation humaine indépendante n’est revendiquée.
+
+The [Zenodo DOI](https://doi.org/10.5281/zenodo.23203463) identifies the archived release 1.0.0. No certification or independent human validation is claimed.
